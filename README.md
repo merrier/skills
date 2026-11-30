@@ -8,6 +8,7 @@
 
 | Skill | 说明 | 安装 |
 | --- | --- | --- |
+| `feedback-email` | 为应用接入用户反馈表单，每个应用可指定收件邮箱，支持按用户选填的联系方式回复。 | `$skill-installer install https://github.com/merrier/skills/tree/main/feedback-email` |
 | `plugin-store-assets` | 生成浏览器插件或扩展商店素材，包括 Chrome Web Store 文案、图标、截图、推广图、多语言 README 和通信架构图。 | `$skill-installer install https://github.com/merrier/skills/tree/main/plugin-store-assets` |
 | `toy-model-info` | 从模型实拍、包装及货号识别产品，优先用 AnySearch 检索，保存逐项来源与核实状态，供封面和发布复用。 | `$skill-installer install https://github.com/merrier/skills/tree/main/toy-model-info` |
 | `toy-cover` | 根据汽车模型与玩具实拍，按画幅分别选图，确认主副标题后制作多比例封面。 | `$skill-installer install https://github.com/merrier/skills/tree/main/toy-cover` |
@@ -27,6 +28,7 @@
 推荐使用 `$skill-installer` 从公开 GitHub 仓库安装：
 
 ```bash
+$skill-installer install https://github.com/merrier/skills/tree/main/feedback-email
 $skill-installer install https://github.com/merrier/skills/tree/main/plugin-store-assets
 $skill-installer install https://github.com/merrier/skills/tree/main/toy-model-info
 $skill-installer install https://github.com/merrier/skills/tree/main/toy-cover
@@ -69,6 +71,7 @@ ln -s /path/to/skills/plugin-store-assets ~/.codex/skills/plugin-store-assets
 .
 ├── README.md
 ├── AGENTS.md
+├── feedback-email/
 ├── toy-model-info/
 ├── toy-cover/
 ├── ego-publish/
