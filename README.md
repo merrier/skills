@@ -8,7 +8,7 @@
 
 | Skill | 说明 | 安装 |
 | --- | --- | --- |
-| `codex-cleanup` | 盘点 Codex 空间占用，清理闲置缓存，核实任务状态和远程提交后回收工作树。 | `$skill-installer install https://github.com/merrier/skills/tree/main/codex-cleanup` |
+| `mac-storage-cleanup` | 排查 Mac 磁盘占用，分批清理开发缓存、应用缓存与日志、Codex 工作树和项目依赖，实测释放空间。 | `$skill-installer install https://github.com/merrier/skills/tree/main/mac-storage-cleanup` |
 | `feedback-email` | 为应用接入用户反馈表单，每个应用可指定收件邮箱，支持按用户选填的联系方式回复。 | `$skill-installer install https://github.com/merrier/skills/tree/main/feedback-email` |
 | `plugin-store-assets` | 生成浏览器插件或扩展商店素材，包括 Chrome Web Store 文案、图标、截图、推广图、多语言 README 和通信架构图。 | `$skill-installer install https://github.com/merrier/skills/tree/main/plugin-store-assets` |
 | `toy-model-info` | 从模型实拍、包装及货号识别产品，优先用 AnySearch 检索，保存逐项来源与核实状态，供封面和发布复用。 | `$skill-installer install https://github.com/merrier/skills/tree/main/toy-model-info` |
@@ -29,7 +29,7 @@
 推荐使用 `$skill-installer` 从公开 GitHub 仓库安装：
 
 ```bash
-$skill-installer install https://github.com/merrier/skills/tree/main/codex-cleanup
+$skill-installer install https://github.com/merrier/skills/tree/main/mac-storage-cleanup
 $skill-installer install https://github.com/merrier/skills/tree/main/feedback-email
 $skill-installer install https://github.com/merrier/skills/tree/main/plugin-store-assets
 $skill-installer install https://github.com/merrier/skills/tree/main/toy-model-info
@@ -73,7 +73,7 @@ ln -s /path/to/skills/plugin-store-assets ~/.codex/skills/plugin-store-assets
 .
 ├── README.md
 ├── AGENTS.md
-├── codex-cleanup/
+├── mac-storage-cleanup/
 ├── feedback-email/
 ├── toy-model-info/
 ├── toy-cover/
