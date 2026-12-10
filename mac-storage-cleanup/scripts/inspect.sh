@@ -36,6 +36,16 @@ sizes() {
   done
 }
 
+case "${1:-space}" in
+  3|releases)
+    for root in "${@:2}"; do
+      if [[ "$root" != /* || "$root" == *'*'* || -z "${root//\//}" ]]; then
+        echo '请提供具体目录的绝对路径，不使用通配符或文件系统根目录' >&2
+        exit 2
+      fi
+    done ;;
+esac
+
 df -kP "$HOME"
 case "${1:-space}" in
   space) exit 0 ;;
@@ -48,8 +58,13 @@ case "${1:-space}" in
        "$support/微信开发者工具/Partitions/"{appservice,simulator}"_*/Cache" \
        "$HOME/Library/Caches/"{LarkShell,"Citro Labs/ego lite",Arc} ;;
   3) sizes "$codex/worktrees" "$HOME/Library/pnpm/store/v[0-9]*" "$HOME/Library/Caches/pnpm"
-     if [[ -n "${2:-}" ]]; then sizes "${2%/}/.local"; fi ;;
+     for root in "${@:2}"; do
+       sizes "${root%/}/"{releases,.releases,deploy/releases,".local/*release*"}
+     done ;;
+  releases)
+     [[ $# -gt 1 ]] || { echo '请指定发布目录' >&2; exit 2; }
+     sizes "${@:2}" ;;
   codex) sizes "$codex/worktrees" "$codex/sessions" "$codex/archived_sessions" \
            "$codex/generated_images" "$codex/*.sqlite*" "$HOME/Library/Caches/Codex" ;;
-  *) echo 'Usage: bash scripts/inspect.sh [space|1|2|3|codex] [absolute-pickraft-root]' >&2; exit 2 ;;
+  *) echo 'Usage: bash scripts/inspect.sh [space|1|2|3|releases|codex] [absolute-path ...]' >&2; exit 2 ;;
 esac

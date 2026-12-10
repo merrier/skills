@@ -1,6 +1,6 @@
 ---
 name: mac-storage-cleanup
-description: 排查 Mac 磁盘占用和存储空间不足，按批清理开发缓存、应用缓存与日志、Codex 工作树、拾作历史发布副本和 pnpm 依赖，实测释放空间。也适用于只盘点 Codex、回收 SQLite 空页、清理归档聊天的 worktrees 或只保留在用工作树。
+description: 排查 Mac 磁盘占用和存储空间不足，按批清理开发缓存、应用缓存与日志、Codex 工作树、项目历史发布目录和 pnpm 依赖，实测释放空间。也适用于只盘点 Codex、回收 SQLite 空页、清理归档聊天的 worktrees 或只保留在用工作树。
 ---
 
 # Mac 磁盘排查与 Codex 清理
@@ -19,11 +19,12 @@ description: 排查 Mac 磁盘占用和存储空间不足，按批清理开发�
 bash scripts/inspect.sh space
 bash scripts/inspect.sh 1
 bash scripts/inspect.sh 2
-bash scripts/inspect.sh 3 /path/to/pickraft
+bash scripts/inspect.sh 3 /path/to/project
+bash scripts/inspect.sh releases /path/to/custom/releases
 bash scripts/inspect.sh codex
 ```
 
-1. 脚本输出常见目录占用（KiB），另行估算其中能安全清理的部分。第三批的拾作路径可省略，省略时不猜测项目位置。根据实际配置补查其他目录。整机排查用 macOS 的 `du -x -I 04_Private -k -d 1 "$HOME"` 逐层定位大头，按需检查应用、文稿、下载和 APFS 快照。只报告个人文件、系统数据与快照，不自动清理。
+1. 脚本输出常见目录占用（KiB），另行估算其中能安全清理的部分。第三批可传入一个或多个项目根目录，省略时仅盘点 Codex 工作树和 pnpm。只查发布目录时，用 `releases` 传入已确认的发布目录绝对路径。整机排查用 macOS 的 `du -x -I 04_Private -k -d 1 "$HOME"` 逐层定位大头，按需检查应用、文稿、下载和 APFS 快照。只报告个人文件、系统数据与快照，不自动清理。
 2. 各批执行前后都记录目标所在卷的 `df -kP`。同一卷可用 KiB 差值乘 1024 再除以 10⁹ 得到实际净增 GB。跨卷分别报告。可用 `diskutil apfs list` 核对容器，避免重复计算共享空间。父子目录、硬链接、APFS 克隆和快照都会导致目录大小与可释放量不同。
 3. 动手前核实真实路径、目录类型、最近写入、共享链接、打开文件和进程工作目录。用 `lsof` 等检查时只输出必要的汇总。复查候选没有改变，跳过活跃、来源不明或越出范围的项。遇并发写入或目录非空，保留新文件，继续其他独立项。不要强退应用或用提权绕过保护。
 
@@ -45,10 +46,10 @@ bash scripts/inspect.sh codex
 - 区分 HTTP 缓存、编译缓存与 Service Worker 的 `CacheStorage`。后者可能包含离线文档和接口响应。仅清理能通过应用支持的方式单独移除的可再下载静态资源。不要直接拆删 Chromium 缓存条目、索引或整个用户配置。微信开发者工具仅考虑模拟器和 appservice 的网络缓存，保留登录分区、项目、模拟器文件系统及业务存储。
 - 不碰 Cookie、登录数据库、Keychain、Local/Session Storage、IndexedDB、WebStorage、聊天库及附件。应用运行时不能安全分离的缓存留待退出后处理。复核应用状态，区分“未触碰登录数据”和“已实际验证登录及聊天”。
 
-## 第三批 · 工作树、发布副本和依赖
+## 第三批 · 工作树、项目历史发布目录和依赖
 
 1. **Codex**。先读 [Codex 专项流程](references/codex.md)，按聊天、Git 和实际使用情况逐棵处理。工作树保留时仍可单独评估闲置的 Rspack 缓存。SQLite 空页维护仅在用户单独要求时执行。
-2. **拾作**。定位实际仓库的 `.local`，检查历史发布目录、预览素材、回滚包和跨目录依赖。按 [拾作去重流程](references/pickraft.md) 区分独立文件与可复用副本。保留未确认的模板预览、唯一素材和发布记录。
+2. **项目历史发布目录**。按 [历史版本清理流程](references/project-releases.md) 核对项目的发布配置、当前版本、回滚策略和共享依赖。只清理已确认闲置、可恢复的旧产物。保留待验收版本、唯一文件和发布记录。
 3. **pnpm**。检查 `pnpm store path`、`~/Library/pnpm/store`、`~/Library/Caches/pnpm` 和已有的多版本 CLI。对每个实际存储目录，用匹配的已安装版本先核实 `store path` 和 `store prune --help`，在无安装、构建或 store 服务占用时运行该版本的 `pnpm store prune`。每个目录处理一次，记录退出码和移除统计。保留仍被引用的包、全局工具和共享链接，不用 `--force`，不直接删除 store 或批量删项目的 `node_modules`。若先清过 pnpm，再移除工作树，可复查相关 store。
 
 ## 收尾
