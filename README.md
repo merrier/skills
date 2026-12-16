@@ -46,7 +46,7 @@ $skill-installer install https://github.com/merrier/skills/tree/main/xiaoyuzhou-
 
 安装完成后，重启 Codex 以加载新的 skill。
 
-`taobao-invoice` 依赖 Ego 浏览器与已安装的 `ego-browser` skill，需要用户登录淘宝并确认执行范围。订单清单及开票资料保存在公开仓库之外；支持先试少量商家、同店合并、直接申请优先，以及“电子发票已开即可”的完成标准。
+`taobao-invoice` 支持用「帮我设置淘宝开票默认值」保存常用抬头、税号、票种和收票邮箱。每位用户的资料保存在本机 `~/.config/taobao-invoice/defaults.json`，可参考[配置示例](taobao-invoice/SKILL.md#本机开票默认值)。本次指定的信息优先。查询或办理订单需要 Ego 浏览器、已安装的 `ego-browser` skill 和淘宝登录状态。确认执行范围后可先试少量商家、同店合并、优先直接申请，也可约定电子发票开具即可。
 
 `toy-model-info` 优先复用已安装的 [AnySearch skill](https://github.com/anysearch-ai/anysearch-skill) 检索及提取原文；不可用时可使用用户允许的现有搜索工具，不自动安装或注册服务。资料保存在各模型素材目录的 `模型信息.md`，区分已核实、用户提供、待核实与冲突信息。`toy-cover` 和 `ego-publish` 优先读取这份资料，缺少关键参数时可调用已安装的 `toy-model-info` 补充；资料整理不代替文案确认或平台发布授权。
 
