@@ -1,0 +1,4 @@
+interface:
+  display_name: "NAS 视频字幕"
+  short_description: "在 Mac 上批量听译本地或绿联 NAS 视频，生成单语或双语 SRT 字幕"
+  default_prompt: "用 $nas-subtitles 遍历我指定的文件夹，把日语对白翻译成简体中文字幕。"

@@ -21,6 +21,7 @@
 | `pickraft-sample-library` | 维护参考照片的筛选、来源和许可记录；公开包不携带私有照片库。 | `$skill-installer install https://github.com/merrier/skills/tree/main/pickraft-sample-library` |
 | `pickraft-wechat-acceptance` | 使用微信开发者工具验收拾作页面、生成、积分、邀请、反馈和运营流程。 | `$skill-installer install https://github.com/merrier/skills/tree/main/pickraft-wechat-acceptance` |
 | `xiaoyuzhou-episode` | 按节目名和期数查找小宇宙单集，核实标题与嘉宾，按需获取字幕或文字稿并保存内容总结。 | `$skill-installer install https://github.com/merrier/skills/tree/main/xiaoyuzhou-episode` |
+| `nas-subtitles` | 在 Mac 上批量听译本地或 NAS 视频，生成单语或同屏双语 SRT 字幕。 | `$skill-installer install https://github.com/merrier/skills/tree/main/nas-subtitles` |
 
 发布到 GitHub 并设为 public 后，其他用户就可以通过上面的命令安装。
 
@@ -42,9 +43,12 @@ $skill-installer install https://github.com/merrier/skills/tree/main/pickraft-so
 $skill-installer install https://github.com/merrier/skills/tree/main/pickraft-sample-library
 $skill-installer install https://github.com/merrier/skills/tree/main/pickraft-wechat-acceptance
 $skill-installer install https://github.com/merrier/skills/tree/main/xiaoyuzhou-episode
+$skill-installer install https://github.com/merrier/skills/tree/main/nas-subtitles
 ```
 
 安装完成后，重启 Codex 以加载新的 skill。
+
+在新 Mac 上安装 `nas-subtitles` 后，告诉 Codex「用 $nas-subtitles 初始化这台 Mac，下载并校验模型」。首次准备会检查依赖，下载约 1.7 GB 的模型。连接绿联共享后，指定文件夹和原语言即可生成简体中文字幕，也可指定目标语言和双语显示。详见[换机与挂载指南](nas-subtitles/references/setup.md)。
 
 `taobao-invoice` 支持用「帮我设置淘宝开票默认值」保存常用抬头、税号、票种和收票邮箱。每位用户的资料保存在本机 `~/.config/taobao-invoice/defaults.json`，可参考[配置示例](taobao-invoice/SKILL.md#本机开票默认值)。本次指定的信息优先。查询或办理订单需要 Ego 浏览器、已安装的 `ego-browser` skill 和淘宝登录状态。确认执行范围后可先试少量商家、同店合并、优先直接申请，也可约定电子发票开具即可。
 
@@ -85,6 +89,7 @@ ln -s /path/to/skills/plugin-store-assets ~/.codex/skills/plugin-store-assets
 ├── pickraft-sample-library/
 ├── pickraft-wechat-acceptance/
 ├── xiaoyuzhou-episode/
+├── nas-subtitles/
 └── plugin-store-assets/
     ├── SKILL.md
     ├── LICENSE.txt
